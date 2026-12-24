@@ -1,9 +1,14 @@
-const appOrigin = 'https://eduenroll.invalid';
+const appOrigin = "https://eduenroll.invalid";
 
 /** Return a same-origin internal path, or null for unsafe destinations. */
 export function safeInternalPath(value) {
-  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return null;
-  if (value.includes('\\') || /[\u0000-\u001f]/.test(value)) return null;
+  if (
+    typeof value !== "string" ||
+    !value.startsWith("/") ||
+    value.startsWith("//")
+  )
+    return null;
+  if (value.includes("\\") || /[\u0000-\u001f]/.test(value)) return null;
 
   try {
     const destination = new URL(value, appOrigin);
